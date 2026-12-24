@@ -6,8 +6,11 @@ st.set_page_config(page_title="Gatehexon AI & Security Toolkit", page_icon="🛡
 st.title("🛡️ Gatehexon AI & Security Toolkit")
 st.write("কোডিং ছাড়াই এক ক্লিকে ভুয়া লিংক/স্ক্যাম যাচাই করুন এবং যেকোনো ওয়েবসাইটের বিজনেস কন্টাক্ট বের করুন।")
 
-SCAM_API = "https://" + "https://onrender.com"
-EXTRACT_API = "https://" + "https://onrender.com"
+HOST_1 = "scam-shield-api-10z4" + ".onrender.com"
+HOST_2 = "smart-extractor-api" + ".onrender.com"
+
+SCAM_API = f"https://{HOST_1}/scan-threat"
+EXTRACT_API = f"https://{HOST_2}/extract"
 
 tab1, tab2 = st.tabs(["🔍 Scam & Phishing Detector", "🌐 Website Contact & Tech Extractor"])
 
