@@ -6,6 +6,9 @@ st.set_page_config(page_title="Gatehexon AI & Security Toolkit", page_icon="🛡
 st.title("🛡️ Gatehexon AI & Security Toolkit")
 st.write("কোডিং ছাড়াই এক ক্লিকে ভুয়া লিংক/স্ক্যাম যাচাই করুন এবং যেকোনো ওয়েবসাইটের বিজনেস কন্টাক্ট বের করুন।")
 
+SCAM_API = "https://" + "https://onrender.com"
+EXTRACT_API = "https://" + "https://onrender.com"
+
 tab1, tab2 = st.tabs(["🔍 Scam & Phishing Detector", "🌐 Website Contact & Tech Extractor"])
 
 with tab1:
@@ -19,11 +22,7 @@ with tab1:
         else:
             with st.spinner("স্ক্যান করা হচ্ছে..."):
                 try:
-                    res = requests.post(
-                        "https://onrender.com",
-                        json={"url": url_input, "message_text": msg_input},
-                        timeout=35
-                    )
+                    res = requests.post(SCAM_API, json={"url": url_input, "message_text": msg_input}, timeout=35)
                     data = res.json()
                     score = data.get("risk_score_out_of_100", 0)
                     verdict = data.get("verdict", "")
@@ -39,8 +38,8 @@ with tab1:
                     for r in data.get("threat_indicators", []):
                         st.write(f"- {r}")
                     st.info(f"💡 পরামর্শ: {data.get('advice', '')}")
-                except Exception:
-                    st.error("সার্ভারটি ঘুমন্ত অবস্থায় (Sleep mode) ছিল, দয়া করে ১০ সেকেন্ড পর আবার বাটনে চাপুন।")
+                except Exception as e:
+                    st.error(f"ত্রুটি: {str(e)}")
 
 with tab2:
     st.subheader("যেকোনো ওয়েবসাইটের ইমেইল, ফোন ও টেকনোলজি বের করুন")
@@ -52,11 +51,7 @@ with tab2:
         else:
             with st.spinner("ওয়েবসাইট স্ক্যান করা হচ্ছে..."):
                 try:
-                    res = requests.post(
-                        "https://onrender.com",
-                        json={"url": site_url, "deep_scan": True},
-                        timeout=40
-                    )
+                    res = requests.post(EXTRACT_API, json={"url": site_url, "deep_scan": True}, timeout=40)
                     data = res.json()
                     if data.get("status") == "success":
                         st.success(f"✅ স্ক্যান সম্পন্ন: {data.get('page_title')}")
@@ -66,8 +61,8 @@ with tab2:
                         st.write("**🔗 সোশ্যাল মিডিয়া:**", data.get("social_profiles"))
                     else:
                         st.error("ওয়েবসাইটটি স্ক্যান করা সম্ভব হয়নি।")
-                except Exception:
-                    st.error("সার্ভারটি ঘুমন্ত অবস্থায় (Sleep mode) ছিল, দয়া করে ১০ সেকেন্ড পর আবার বাটনে চাপুন।")
+                except Exception as e:
+                    st.error(f"ত্রুটি: {str(e)}")
 
 st.markdown("---")
-st.caption("Powered by Gatehexon Cyber APIs | Developers can subscribe via RapidAPI: https://rapidapi.com")
+st.caption("Powered by Gatehexon Cyber APIs | Developers can subscribe via RapidAPI")
