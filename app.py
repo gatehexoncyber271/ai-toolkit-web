@@ -22,7 +22,7 @@ with tab1:
                     res = requests.post(
                         "https://onrender.com",
                         json={"url": url_input, "message_text": msg_input},
-                        timeout=25
+                        timeout=35
                     )
                     data = res.json()
                     score = data.get("risk_score_out_of_100", 0)
@@ -39,8 +39,8 @@ with tab1:
                     for r in data.get("threat_indicators", []):
                         st.write(f"- {r}")
                     st.info(f"💡 পরামর্শ: {data.get('advice', '')}")
-                except Exception as e:
-                    st.error("সার্ভারটি স্লিপ মোডে ছিল, দয়া করে ৫ সেকেন্ড পর আবার বাটনে চাপুন।")
+                except Exception:
+                    st.error("সার্ভারটি ঘুমন্ত অবস্থায় (Sleep mode) ছিল, দয়া করে ১০ সেকেন্ড পর আবার বাটনে চাপুন।")
 
 with tab2:
     st.subheader("যেকোনো ওয়েবসাইটের ইমেইল, ফোন ও টেকনোলজি বের করুন")
@@ -55,7 +55,7 @@ with tab2:
                     res = requests.post(
                         "https://onrender.com",
                         json={"url": site_url, "deep_scan": True},
-                        timeout=30
+                        timeout=40
                     )
                     data = res.json()
                     if data.get("status") == "success":
@@ -66,8 +66,8 @@ with tab2:
                         st.write("**🔗 সোশ্যাল মিডিয়া:**", data.get("social_profiles"))
                     else:
                         st.error("ওয়েবসাইটটি স্ক্যান করা সম্ভব হয়নি।")
-                except Exception as e:
-                    st.error("সার্ভারটি স্লিপ মোডে ছিল, দয়া করে ৫ সেকেন্ড পর আবার বাটনে চাপুন।")
+                except Exception:
+                    st.error("সার্ভারটি ঘুমন্ত অবস্থায় (Sleep mode) ছিল, দয়া করে ১০ সেকেন্ড পর আবার বাটনে চাপুন।")
 
 st.markdown("---")
 st.caption("Powered by Gatehexon Cyber APIs | Developers can subscribe via RapidAPI: https://rapidapi.com")
